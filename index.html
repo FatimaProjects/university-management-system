@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>🎓 Fatima</h1>
+                <p>Management</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-page="dashboard">
+                        <span class="icon">📊</span>
+                        <span class="label">Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-page="departments">
+                        <span class="icon">🏛️</span>
+                        <span class="label">Departments</span>
+                    </li>
+                    <li class="nav-item" data-page="professors">
+                        <span class="icon">👨‍🏫</span>
+                        <span class="label">Professors</span>
+                    </li>
+                    <li class="nav-item" data-page="students">
+                        <span class="icon">👨‍🎓</span>
+                        <span class="label">Students</span>
+                    </li>
+                    <li class="nav-item" data-page="courses">
+                        <span class="icon">📚</span>
+                        <span class="label">Courses</span>
+                    </li>
+                    <li class="nav-item" data-page="enrollments">
+                        <span class="icon">📝</span>
+                        <span class="label">Enrollments</span>
+                    </li>
+                    <li class="nav-item" data-page="grades">
+                        <span class="icon">📋</span>
+                        <span class="label">Grades</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>University Management System v2.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h2 id="page-title">Dashboard</h2>
+                    <p id="page-subtitle">Overview of university statistics</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-user">👤 Admin</button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-area">
+                <!-- Dashboard Page -->
+                <div id="page-dashboard" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👨‍🎓</div>
+                            <div class="stat-info">
+                                <h3>Total Students</h3>
+                                <p class="stat-value" id="stat-students">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👨‍🏫</div>
+                            <div class="stat-info">
+                                <h3>Professors</h3>
+                                <p class="stat-value" id="stat-professors">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-info">
+                                <h3>Courses</h3>
+                                <p class="stat-value" id="stat-courses">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏛️</div>
+                            <div class="stat-info">
+                                <h3>Departments</h3>
+                                <p class="stat-value" id="stat-departments">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <h3>Average GPA</h3>
+                                <p class="stat-value" id="stat-gpa">0.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Departments Page -->
+                <div id="page-departments" class="page">
+                    <div class="page-header">
+                        <h3>Department Management</h3>
+                        <button class="btn btn-primary" onclick="showModal('department')">
+                            <span>+</span> Add Department
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="departments-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Code</th>
+                                    <th>Building</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
+                                    <th>Dean</th>
+                                    <th>Year</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Professors Page -->
+                <div id="page-professors" class="page">
+                    <div class="page-header">
+                        <h3>Professor Management</h3>
+                        <button class="btn btn-primary" onclick="showModal('professor')">
+                            <span>+</span> Add Professor
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="professors-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Department</th>
+                                    <th>Title</th>
+                                    <th>Office</th>
+                                    <th>Hire Date</th>
+                                    <th>Salary</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Students Page -->
+                <div id="page-students" class="page">
+                    <div class="page-header">
+                        <h3>Student Management</h3>
+                        <button class="btn btn-primary" onclick="showModal('student')">
+                            <span>+</span> Add Student
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Department</th>
+                                    <th>Major</th>
+                                    <th>Year</th>
+                                    <th>Status</th>
+                                    <th>GPA</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Courses Page -->
+                <div id="page-courses" class="page">
+                    <div class="page-header">
+                        <h3>Course Management</h3>
+                        <button class="btn btn-primary" onclick="showModal('course')">
+                            <span>+</span> Add Course
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="courses-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Credits</th>
+                                    <th>Professor</th>
+                                    <th>Semester</th>
+                                    <th>Year</th>
+                                    <th>Capacity</th>
+                                    <th>Enrolled</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Enrollments Page -->
+                <div id="page-enrollments" class="page">
+                    <div class="page-header">
+                        <h3>Enrollment Management</h3>
+                        <button class="btn btn-primary" onclick="showModal('enrollment')">
+                            <span>+</span> Add Enrollment
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="enrollments-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Name</th>
+                                    <th>Student ID</th>
+                                    <th>Course</th>
+                                    <th>Course Code</th>
+                                    <th>Enrollment Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Grades Page -->
+                <div id="page-grades" class="page">
+                    <div class="page-header">
+                        <h3>Grade Management</h3>
+                        <button class="btn btn-primary" onclick="showModal('grade')">
+                            <span>+</span> Add Grade
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table id="grades-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student</th>
+                                    <th>Student ID</th>
+                                    <th>Course</th>
+                                    <th>Midterm</th>
+                                    <th>Final</th>
+                                    <th>Assignments</th>
+                                    <th>Projects</th>
+                                    <th>Attendance</th>
+                                    <th>Total</th>
+                                    <th>Grade</th>
+                                    <th>Semester</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Add</h2>
+            <form id="modal-form">
+                <div id="form-fields"></div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog -->
+    <div id="confirm-dialog" class="modal">
+        <div class="modal-content modal-small">
+            <h2>Confirm Delete</h2>
+            <p id="confirm-message">Are you sure you want to delete this item?</p>
+            <div class="form-actions">
+                <button class="btn btn-danger" id="confirm-delete">Delete</button>
+                <button class="btn btn-secondary" onclick="closeConfirm()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
